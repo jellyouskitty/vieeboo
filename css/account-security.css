@@ -1,0 +1,191 @@
+
+.account-security-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.account-security-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.account-security-header h1 {
+    color: #001D51;
+    font-size: 26px;
+}
+
+.account-security-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.account-security-back img {
+    width: 30px;
+    height: 30px;
+}
+
+.account-security-back .mobile-back-icon {
+    display: none;
+}
+
+.account-security-card {
+    padding: 28px;
+    border: 1px solid rgba(144, 110, 132, 0.25);
+    border-radius: 12px;
+    background: #F7F7F7;
+}
+
+.account-security-description {
+    margin-bottom: 25px;
+    color: #906E84;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.account-security-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.security-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.security-field label {
+    color: #001D51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.security-field input {
+    width: 100%;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid #906E84;
+    border-radius: 7px;
+    outline: none;
+    background: #FFFFFF;
+    color: #001D51;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.security-field input:focus {
+    border-color: #001D51;
+}
+
+.security-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.security-password-wrapper input {
+    padding-right: 65px;
+}
+
+.security-password-wrapper button {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #906E84;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.security-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.security-cancel-button,
+.security-save-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.security-cancel-button {
+    border: 1px solid #906E84;
+    background: transparent;
+    color: #001D51;
+}
+
+.security-save-button {
+    border: none;
+    background: #001D51;
+    color: #F7F7F7;
+}
+
+.security-message {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.security-message.error {
+    background: #FCE8E8;
+    color: #9B2525;
+}
+
+@media (max-width: 768px) {
+
+    .account-security-header {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .account-security-header h1 {
+        font-size: 22px;
+    }
+
+    .account-security-back .desktop-back-icon {
+        display: none;
+    }
+
+    .account-security-back .mobile-back-icon {
+        display: block;
+        width: 36px;
+        height: 36px;
+    }
+
+    .account-security-card {
+        padding: 20px 16px;
+    }
+
+    .account-security-description {
+        font-size: 12px;
+    }
+
+    .security-actions {
+        gap: 9px;
+    }
+
+    .security-cancel-button,
+    .security-save-button {
+        flex: 1;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}

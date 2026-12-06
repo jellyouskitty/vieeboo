@@ -1,0 +1,403 @@
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #D9E7DE;
+    color: #001D51;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.app-layout {
+    min-height: 100vh;
+}
+
+.main-content {
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 32px;
+    transition: margin-left 0.25s ease;
+}
+
+body.sidebar-is-collapsed .main-content {
+    margin-left: 76px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #001D51;
+}
+
+.page-description {
+    margin-top: 8px;
+    color: #906E84;
+    font-size: 14px;
+}
+
+.content-section {
+    margin-bottom: 32px;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #906E84;
+}
+
+
+/* ACTIVITY HEADER */
+
+.activity-page {
+    width: 100%;
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.activity-header h1 {
+    color: #001D51;
+    font-size: 26px;
+}
+
+.activity-header p {
+    margin-top: 7px;
+    color: #906E84;
+    font-size: 13px;
+}
+
+.activity-sort {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.activity-sort label {
+    color: #906E84;
+    font-size: 12px;
+}
+
+.activity-sort select {
+    padding: 8px 10px;
+    border: 1px solid rgba(144, 110, 132, .4);
+    border-radius: 7px;
+    background: #F7F7F7;
+    color: #001D51;
+    font-size: 12px;
+}
+
+
+/* ACTIVITY TABS */
+
+.activity-tabs {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(144, 110, 132, .3);
+    overflow-x: auto;
+}
+
+.activity-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    border-bottom: 3px solid transparent;
+    color: #906E84;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.activity-tab span {
+    font-size: 11px;
+}
+
+.activity-tab.active {
+    border-bottom-color: #001D51;
+    color: #001D51;
+    font-weight: 700;
+}
+
+
+/* ACTIVITY BOOK GRID */
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.activity-book-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    min-width: 0;
+    min-height: 180px;
+    padding: 17px;
+    border: 1px solid rgba(144, 110, 132, .25);
+    border-radius: 12px;
+    background: #F7F7F7;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.activity-book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 29, 81, .08);
+}
+
+
+/* BOOK COVER */
+
+.activity-book-cover {
+    flex: 0 0 100px;
+    width: 100px;
+    height: 140px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #D9E7DE;
+}
+
+.activity-book-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.activity-cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 8px;
+    color: #001D51;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* BOOK INFORMATION */
+
+.activity-book-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-book-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.activity-book-heading h3 {
+    color: #001D51;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.activity-favorite-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.activity-favorite-icon img {
+    width: 18px;
+    height: 18px;
+}
+
+.activity-book-author,
+.activity-book-genre {
+    margin-top: 7px;
+    color: #906E84;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.activity-book-status {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #D9E7DE;
+    color: #001D51;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* READING PROGRESS */
+
+.activity-progress {
+    margin-top: 13px;
+}
+
+.activity-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: #906E84;
+    font-size: 10px;
+}
+
+.activity-progress-track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #D9E7DE;
+}
+
+.activity-progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: #001D51;
+}
+
+.activity-progress small {
+    display: block;
+    margin-top: 5px;
+    color: #906E84;
+    font-size: 10px;
+}
+
+
+/* RATING */
+
+.activity-book-rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 10px;
+    width: fit-content;
+}
+
+.activity-book-rating img {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+    min-height: 17px !important;
+    max-width: 17px !important;
+    max-height: 17px !important;
+    flex: 0 0 17px !important;
+    object-fit: contain;
+}
+
+.activity-book-rating span {
+    margin-left: 4px;
+    color: #906E84;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* EMPTY STATE */
+
+.activity-empty-state {
+    padding: 45px 20px;
+    border-radius: 10px;
+    background: #F7F7F7;
+    text-align: center;
+}
+
+.activity-empty-state h3 {
+    color: #001D51;
+    font-size: 16px;
+}
+
+.activity-empty-state p {
+    margin-top: 8px;
+    color: #906E84;
+    font-size: 13px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    body.sidebar-is-collapsed .main-content {
+        margin-left: 0;
+    }
+
+    .activity-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activity-sort {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .activity-tabs {
+        gap: 17px;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .activity-book-card {
+        min-height: 150px;
+        padding: 13px;
+        gap: 13px;
+    }
+
+    .activity-book-cover {
+        flex-basis: 90px;
+        width: 90px;
+        height: 125px;
+    }
+
+    .activity-book-heading h3 {
+        font-size: 14px;
+    }
+
+    .activity-book-author,
+    .activity-book-genre {
+        font-size: 11px;
+    }
+
+    .activity-book-rating {
+        gap: 3px;
+    }
+
+    .activity-book-rating img {
+        width: 17px !important;
+        height: 17px !important;
+        flex-basis: 17px !important;
+    }
+}

@@ -1,0 +1,240 @@
+
+.edit-profile-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.edit-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.edit-profile-header h1 {
+    color: #001D51;
+    font-size: 26px;
+}
+
+.edit-profile-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.edit-profile-back img {
+    width: 30px;
+    height: 30px;
+}
+
+.edit-profile-back .mobile-back-icon {
+    display: none;
+}
+
+.edit-profile-form {
+    padding: 28px;
+    border: 1px solid rgba(144, 110, 132, 0.25);
+    border-radius: 12px;
+    background: #F7F7F7;
+}
+
+.edit-profile-picture-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.edit-profile-picture {
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #D9E7DE;
+    color: #001D51;
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.edit-profile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.change-picture-button {
+    margin-top: 14px;
+    padding: 9px 17px;
+    border-radius: 7px;
+    background: #EAE2E7;
+    color: #001D51;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remove-picture-button {
+    margin-top: 10px;
+    padding: 8px 17px;
+    border: 1px solid #906E84;
+    border-radius: 7px;
+    background: transparent;
+    color: #001D51;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remove-picture-button:hover {
+    background: #EAE2E7;
+}
+
+.picture-hint {
+    margin-top: 8px;
+    color: #906E84;
+    font-size: 11px;
+}
+
+.edit-profile-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.edit-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.edit-profile-field label {
+    color: #001D51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-profile-field input {
+    width: 100%;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid #906E84;
+    border-radius: 7px;
+    outline: none;
+    background: #FFFFFF;
+    color: #001D51;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.edit-profile-field input:focus {
+    border-color: #001D51;
+}
+
+.edit-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.cancel-profile-button,
+.save-profile-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: none;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.cancel-profile-button {
+    border: 1px solid #906E84;
+    background: transparent;
+    color: #001D51;
+}
+
+.save-profile-button {
+    background: #001D51;
+    color: #F7F7F7;
+}
+
+.profile-message {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.error-message {
+    background: #FCE8E8;
+    color: #9B2525;
+}
+
+@media (max-width: 768px) {
+
+    .edit-profile-header {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .edit-profile-header h1 {
+        font-size: 22px;
+    }
+
+    .edit-profile-back .desktop-back-icon {
+        display: none;
+    }
+
+    .edit-profile-back .mobile-back-icon {
+        display: block;
+        width: 36px;
+        height: 36px;
+    }
+
+    .edit-profile-form {
+        padding: 20px 16px;
+    }
+
+    .edit-profile-picture {
+        width: 90px;
+        height: 90px;
+        font-size: 32px;
+    }
+
+    .edit-profile-actions {
+        gap: 9px;
+    }
+
+    .cancel-profile-button,
+    .save-profile-button {
+        flex: 1;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}
+
+.remove-picture-button {
+    margin-top: 10px;
+    padding: 9px 17px;
+    border: 1px solid #906E84;
+    border-radius: 7px;
+    background: transparent;
+    color: #001D51;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remove-picture-button:hover {
+    background: #EAE2E7;
+}

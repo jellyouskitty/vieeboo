@@ -1,0 +1,77 @@
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content,
+    body.sidebar-is-collapsed .main-content {
+        margin-left: 0;
+        padding: 24px 18px 100px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+
+        width: 100%;
+        min-height: 70px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        padding: 8px 5px;
+
+        background: #F7F7F7;
+        border-top: 1px solid #906E84;
+    }
+
+    .mobile-nav-link {
+        flex: 1;
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        color: #906E84;
+        font-size: 10px;
+    }
+
+    .mobile-nav-link.active {
+        color: #001D51;
+        font-weight: 700;
+    }
+
+    .mobile-nav-link .nav-icon-home,
+    .mobile-nav-link .nav-icon-activity,
+    .mobile-nav-link .nav-icon-profile {
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-nav-link .nav-icon-library {
+        width: 24px;
+        height: 24px;
+    }
+
+    .mobile-nav-link .nav-icon-addbook {
+        width: 27px;
+        height: 27px;
+    }
+
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .main-content {
+        padding: 28px 24px;
+    }
+
+}

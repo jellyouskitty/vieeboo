@@ -1,0 +1,408 @@
+
+.edit-book-page {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.edit-book-form {
+    width: 100%;
+}
+
+/* TOPBAR */
+
+.edit-book-topbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.edit-book-topbar h1 {
+    color: #001D51;
+    font-size: 25px;
+}
+
+.edit-book-topbar p {
+    margin-top: 5px;
+    color: #906E84;
+    font-size: 13px;
+}
+
+.edit-back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.desktop-back-icon,
+.mobile-back-icon {
+    width: 27px;
+    height: 27px;
+}
+
+.desktop-back-icon {
+    display: block;
+}
+
+.mobile-back-icon {
+    display: none;
+}
+
+.mobile-save-button {
+    display: none;
+}
+
+/* SECTIONS */
+
+.edit-form-section {
+    margin-bottom: 22px;
+    padding: 24px;
+    border: 1px solid rgba(144, 110, 132, .3);
+    border-radius: 12px;
+    background: #F7F7F7;
+}
+
+.edit-form-section h2 {
+    margin-bottom: 20px;
+    color: #001D51;
+    font-size: 18px;
+}
+
+.edit-section-description {
+    margin-top: -10px;
+    margin-bottom: 15px;
+    color: #906E84;
+    font-size: 12px;
+}
+
+/* COVER */
+
+.edit-cover-layout {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.edit-cover-picker {
+    display: flex;
+    width: 150px;
+    height: 195px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px dashed #906E84;
+    border-radius: 8px;
+    background: #F7F7F7;
+    cursor: pointer;
+}
+
+.edit-cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #906E84;
+}
+
+.edit-cover-placeholder span {
+    font-size: 38px;
+}
+
+.edit-cover-placeholder small {
+    font-size: 12px;
+}
+
+.edit-cover-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-cover-input {
+    display: none;
+}
+
+.edit-cover-help {
+    display: block;
+    color: #906E84;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* FORM GRID */
+
+.edit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+}
+
+.edit-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.edit-form-group > label {
+    color: #001D51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-form-group input:not([type="checkbox"]),
+.edit-form-group select,
+.edit-form-group textarea,
+.edit-new-genre input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid rgba(144, 110, 132, .4);
+    border-radius: 7px;
+    outline: none;
+    background: #FFFFFF;
+    color: #001D51;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.edit-form-group textarea {
+    resize: vertical;
+}
+
+.edit-form-group input:focus,
+.edit-form-group select:focus,
+.edit-form-group textarea:focus,
+.edit-new-genre input:focus {
+    border-color: #001D51;
+}
+
+/* RATING */
+
+.edit-rating-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.edit-rating-star {
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.edit-rating-star img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#editRatingValue {
+    color: #906E84;
+    font-size: 12px;
+}
+
+.edit-rating-select {
+    display: none !important;
+}
+
+/* FAVORITE */
+
+.edit-favorite-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.edit-favorite-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: #001D51;
+}
+
+/* GENRES */
+
+.edit-genre-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.edit-genre-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgba(144, 110, 132, .3);
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #001D51;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.edit-genre-option input {
+    accent-color: #001D51;
+}
+
+.edit-new-genre {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.edit-new-genre label {
+    color: #001D51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-new-genre small {
+    color: #906E84;
+    font-size: 11px;
+}
+
+/* ERRORS */
+
+.edit-book-errors {
+    margin-bottom: 20px;
+    padding: 14px;
+    border: 1px solid #C56B6B;
+    border-radius: 8px;
+    background: #FCEEEE;
+    color: #9B3434;
+    font-size: 13px;
+}
+
+.edit-book-errors p + p {
+    margin-top: 6px;
+}
+
+/* DESKTOP BUTTONS */
+
+.edit-book-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.edit-cancel-button,
+.edit-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-cancel-button {
+    border: 1px solid #906E84;
+    color: #906E84;
+}
+
+.edit-save-button {
+    background: #001D51;
+    color: #F7F7F7;
+}
+
+.edit-cancel-button:hover,
+.edit-save-button:hover {
+    opacity: .85;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .edit-book-topbar {
+        gap: 10px;
+    }
+
+    .edit-book-topbar h1 {
+        font-size: 20px;
+    }
+
+    .edit-book-topbar p {
+        font-size: 11px;
+    }
+
+    .desktop-back-icon {
+        display: none;
+    }
+
+    .mobile-back-icon {
+        display: block;
+        width: 30px;
+        height: 30px;
+    }
+
+    /* MOBILE SAVE ICON */
+
+    .mobile-save-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+        border: none;
+        border-radius: 9px;
+        background: #001D51;
+        cursor: pointer;
+    }
+
+    .mobile-save-button img {
+        display: block;
+        width: 21px;
+        height: 21px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+    }
+
+    /* HIDE BOTTOM BUTTONS ON MOBILE */
+
+    .edit-book-actions {
+        display: none;
+    }
+
+    .edit-form-section {
+        padding: 17px;
+    }
+
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .edit-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .edit-cover-picker {
+        width: 125px;
+        height: 165px;
+    }
+}

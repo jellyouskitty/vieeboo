@@ -1,0 +1,11 @@
+config/database.php
+
+uploads/covers/*
+uploads/profiles/*
+
+!uploads/covers/.gitkeep
+!uploads/profiles/.gitkeep
+
+.vscode/
+.DS_Store
+Thumbs.db

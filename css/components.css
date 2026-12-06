@@ -1,0 +1,328 @@
+/* for sidebar desktop */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 260px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 14px;
+
+    background: #F7F7F7;
+    border-right: 1px solid #906E84;
+
+    overflow: hidden;
+    transition: width 0.25s ease;
+}
+
+.sidebar.is-collapsed {
+    width: 76px;
+}
+
+.sidebar.is-expanded {
+    width: 260px;
+}
+
+/* header sidebar */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    
+    min-height: 44px;
+    margin-bottom: 32px;
+
+    white-space: nowrap;
+}
+
+.sidebar-logo-trigger {
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.sidebar-logo-trigger:hover {
+    background: #EAE2E7;
+}
+
+.sidebar-logo-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+.sidebar-brand {
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* navbar */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 0 13px;
+
+    border-radius: 9px;
+    white-space: nowrap;
+
+    color: #906E84;
+    transition: background 0.2c ease;
+}
+
+.sidebar-link:hover{
+    background: #EAE2E7;
+}
+
+.sidebar-link.active {
+    background: rgba(274, 274, 274, 0.16);
+    color: #001D51;
+    font-weight: 600;
+}
+
+/* warna tulisan sidebar */
+.sidebar-brand,
+.nav-label,
+.user-name,
+.sidebar-logout {
+    color: #001D51;
+}
+
+/* avatar */
+.user-avatar {
+    color: #001D51;
+}
+
+.nav-icon {
+    flex-shrink: 0;
+    display: block;
+    object-fit: contain;
+}
+
+/* ukuran icon */
+.nav-icon-home {
+    width: 23px;
+    height: 23px;
+}
+
+.nav-icon-library {
+    width: 25px;
+    height: 25px;
+}
+
+.nav-icon-addbook {
+    width: 27px;
+    height: 27px;
+}
+
+.nav-icon-activity {
+    width: 23px;
+    height: 23px;
+}
+
+.nav-icon-profile {
+    width: 23px;
+    height: 23px;
+}
+
+/* icon setting desktop */
+.nav-icon-setting {
+    width: 23px;
+    height: 23px;
+}
+
+/* icon setting saat sidebar tertutup */
+.sidebar.is-collapsed .nav-icon-setting {
+    width: 23px;
+    height: 23px;
+}
+
+.nav-label {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* logout icon */
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 19px;
+    border-radius: 8px;
+
+    color: #001D51;
+    font-size: 14px;
+}
+
+.sidebar-logout img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* logout icon sidebar tertutup */
+.sidebar.is-collapsed .sidebar-logout {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.sidebar.is-collapsed .sidebar-logout img {
+    width: 20px;
+    height: 20px;
+}
+
+/* sidebar mobile */
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sidebar-user {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    white-space: nowrap;
+
+    text-decoration: none;
+    color: #001D51;
+}
+
+.user-avatar {
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #EAE2E7;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-name {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-logout {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.sidebar-logout:hover {
+    background: #EAE2E7;
+}
+
+/* collapsed sidebar */
+.sidebar.is-collapsed .sidebar-brand,
+.sidebar.is-collapsed .nav-label,
+.sidebar.is-collapsed .user-name,
+.sidebar.is-collapsed .logout-label {
+    display: none;
+}
+
+.sidebar.is-collapsed .sidebar-header {
+    justify-content: center;
+}
+
+.sidebar.is-collapsed .sidebar-link {
+    justify-content: center;
+    padding: 0;
+}
+
+.sidebar.is-collapsed .sidebar-user {
+    justify-content: center;
+    padding: 0;
+}
+
+.sidebar.is-collapsed .sidebar-logout {
+    text-align: center;
+    padding: 12px 0;
+}
+
+/* hover expansion */
+.sidebar.is-hover-expanded {
+    width: 260px;
+}
+
+.sidebar.is-hover-expanded .sidebar-brand,
+.sidebar.is-hover-expanded .nav-label,
+.sidebar.is-hover-expanded .user-name,
+.sidebar.is-hover-expanded .logout-label {
+    display: initial;
+}
+
+.sidebar.is-hover-expanded .sidebar-header {
+    justify-content: flex-start;
+}
+
+.sidebar.is-hover-expanded .sidebar-link {
+    justify-content: flex-start;
+    padding: 0 13px;
+}
+
+.sidebar.is-hover-expanded .sidebar-user {
+    justify-content: flex-start;
+    padding: 0 8px;
+}
+
+/* mobile nav */
+.mobile-nav {
+    display: none;
+}
+
+/* Mobile profile avatar */
+.mobile-profile-avatar {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}

@@ -1,0 +1,62 @@
+/* global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #D9E7DE;
+    color: #001D51;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.app-layout {
+    min-height: 100vh;
+}
+
+.main-content {
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 32px;
+    transition: margin-left 0.25s ease;
+}
+
+body.sidebar-is-collapsed .main-content {
+    margin-left: 76px;
+}
+
+.page-header {
+    margin-bottom: 28ox;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #001D51;
+}
+
+.page-description {
+    margin-top: 8px;
+    color: #906E84;
+    font-size: 14px;
+}
+
+.content-section {
+    margin-bottom: 32px;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #906E84;
+}
