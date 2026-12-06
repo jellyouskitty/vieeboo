@@ -44,3 +44,19 @@ The `book_tracker.sql` file contains the database structure without user-generat
 ## Notes
 
 This project is developed as a personal book tracking application.
+
+## Team Members
+
+| No. | Name | Student ID |
+|---|---|---|
+| 1. | Inggi Febriani Sepina | 250511068 |
+| 2. | Nama Anggota 2 | NIM |
+| 3. | Nama Anggota 3 | NIM |
+| 4. | Nama Anggota 4 | NIM |
+
+## Project Information
+
+- Project Name: Vieboo
+- Project Type: Group Project
+- Course: Interaksi Manusia dan Komputer
+- Class: TI25C
