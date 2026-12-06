@@ -50,9 +50,10 @@ This project is developed as a personal book tracking application.
 | No. | Name | Student ID |
 |---|---|---|
 | 1. | Inggi Febriani Sepina | 250511068 |
-| 2. | Nama Anggota 2 | NIM |
-| 3. | Nama Anggota 3 | NIM |
-| 4. | Nama Anggota 4 | NIM |
+| 2. | Putri Dian Puspita Sari | 250511004 |
+| 3. | Nisa Amaliyah Zahira | 250511133 |
+| 4. | Naufal Irsyadillah | 250511008 |
+| 5. | Choirul Mustakim | 250511017 |
 
 ## Project Information
 
