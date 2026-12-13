@@ -109,4 +109,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="../js/auth.js"></script>
 </body>
 </html>
-

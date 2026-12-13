@@ -1,9 +1,6 @@
-
 document.addEventListener('DOMContentLoaded', function () {
 
-    // =====================================
-    // COVER IMAGE PREVIEW
-    // =====================================
+    // cover img preview
 
     const coverInput = document.getElementById('cover_image');
     const coverPreview = document.getElementById('coverPreview');
@@ -57,9 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // =====================================
-    // FIVE-STAR RATING WITH HALF STARS
-    // =====================================
+    // 5 bintang 
 
     const ratingPicker = document.getElementById('ratingPicker');
     const ratingSelect = document.getElementById('rating');
@@ -147,9 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // =====================================
-    // BACK BUTTON
-    // =====================================
+    // back button
 
     document.querySelectorAll('[data-back-button]').forEach(function (button) {
 

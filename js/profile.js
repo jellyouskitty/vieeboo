@@ -1,4 +1,3 @@
-
 const backButton = document.querySelector('[data-back-button]');
 
 if (backButton) {

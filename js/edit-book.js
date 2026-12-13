@@ -1,9 +1,6 @@
-
 document.addEventListener('DOMContentLoaded', function () {
 
-    // =====================================
-    // COVER PREVIEW
-    // =====================================
+    // cover preview
 
     const coverInput = document.getElementById('cover_image');
     const coverPreview = document.getElementById('editCoverPreview');
@@ -51,9 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // =====================================
-    // RATING WITH HALF STARS
-    // =====================================
+    // 5 rating
 
     const ratingPicker = document.getElementById('editRatingPicker');
     const ratingSelect = document.getElementById('rating');
@@ -126,9 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // =====================================
-    // BACK BUTTON
-    // =====================================
+    // back button
 
     document.querySelectorAll('[data-back-button]').forEach(function (button) {
 

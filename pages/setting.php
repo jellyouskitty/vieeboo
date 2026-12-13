@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -72,26 +71,23 @@ require_once __DIR__ . '/../includes/navbar.php';
             href="#"
             class="profile-back-button"
             data-back-button
-            aria-label="Go back"
-        >
+            aria-label="Go back">
             <img
                 src="/book-tracker/assets/icons/chevron-left.svg"
                 class="desktop-back-icon"
-                alt=""
-            >
+                alt="">
 
             <img
                 src="/book-tracker/assets/icons/arrow-left.svg"
                 class="mobile-back-icon"
-                alt=""
-            >
+                alt="">
         </a>
 
         <h1>Setting</h1>
 
     </div>
 
-    <!-- User Profile Card -->
+    <!-- user profile card -->
     <section class="profile-user-card">
 
         <div class="profile-user-picture">
@@ -100,8 +96,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
                 <img
                     src="<?= htmlspecialchars($profilePicture); ?>"
-                    alt="Profile picture"
-                >
+                    alt="Profile picture">
 
             <?php else: ?>
 
@@ -125,8 +120,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
             <a
                 href="/book-tracker/pages/profile.php"
-                class="edit-profile-button"
-            >
+                class="edit-profile-button">
                 Edit Profile
             </a>
 
@@ -134,7 +128,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
     </section>
 
-    <!-- Account Section -->
+    <!-- account section -->
     <section class="profile-section">
 
         <h2>Account</h2>
@@ -143,8 +137,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
             <a
                 href="/book-tracker/pages/account-setting.php"
-                class="profile-menu-item"
-            >
+                class="profile-menu-item">
 
                 <span class="profile-menu-text">
                     Account Setting
@@ -158,7 +151,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
     </section>
 
-    <!-- Preferences Section -->
+    <!-- preferences section -->
     <section class="profile-section">
 
         <h2>Preferences</h2>
@@ -181,7 +174,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
     </section>
 
-    <!-- Support Section -->
+    <!-- support section -->
     <section class="profile-section">
 
         <h2>Support</h2>
@@ -214,17 +207,15 @@ require_once __DIR__ . '/../includes/navbar.php';
 
     </section>
 
-    <!-- Sign Out -->
+    <!-- sign Out -->
     <section class="profile-signout-section">
 
         <a
             href="/book-tracker/auth/logout.php"
-            class="profile-signout-button"
-        >
+            class="profile-signout-button">
             <img
                 src="/book-tracker/assets/icons/logout.svg"
-                alt=""
-            >
+                alt="">
 
             <span>Log Out</span>
         </a>

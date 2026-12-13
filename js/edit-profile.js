@@ -1,4 +1,3 @@
-
 const profileInput = document.getElementById('profile_picture');
 const profilePreview = document.getElementById('profilePreview');
 

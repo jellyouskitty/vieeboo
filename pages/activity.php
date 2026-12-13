@@ -1,4 +1,3 @@
-
 <?php
 $pageTitle = 'My Activity';
 $activePage = 'activity';
@@ -24,7 +23,7 @@ if (!in_array($filter, $allowedFilters, true)) {
     $filter = 'current-reading';
 }
 
-// Sorting Activity
+// menyorting activity
 $sort = $_GET['sort'] ?? 'recently_updated';
 
 $sortOptions = [
@@ -42,7 +41,7 @@ if (!array_key_exists($sort, $sortOptions)) {
 $orderBy = $sortOptions[$sort];
 
 
-// Hitung jumlah buku setiap kategori
+// hitung jumlah kategori setiap buku
 $sqlCount = "
     SELECT
         COUNT(*) AS total_books,
@@ -81,7 +80,7 @@ $activityCount = mysqli_fetch_assoc($countResult);
 mysqli_stmt_close($stmtCount);
 
 
-// Kondisi filter
+// kondisi filter
 $filterCondition = '';
 
 switch ($filter) {
@@ -103,7 +102,7 @@ switch ($filter) {
 }
 
 
-// Ambil daftar buku Activity
+// ambil daftar buku activity
 $sqlBooks = "
     SELECT
         ub.id_userbook,
@@ -172,7 +171,7 @@ while ($row = mysqli_fetch_assoc($resultBooks)) {
 mysqli_stmt_close($stmtBooks);
 
 
-// Format cover buku
+// format cover buku
 function getActivityCover($coverImage) {
     if (!empty($coverImage)) {
         return '/book-tracker/' . ltrim($coverImage, '/');
@@ -184,7 +183,7 @@ function getActivityCover($coverImage) {
 
 <div class="activity-page">
 
-    <!-- Activity Header -->
+    <!-- activity header -->
     <section class="activity-header">
 
         <div>
@@ -192,7 +191,7 @@ function getActivityCover($coverImage) {
             <p>Keep track of your reading journey.</p>
         </div>
 
-        <!-- Sort By -->
+        <!-- sort by -->
         <div class="activity-sort">
 
             <label for="sortActivity">Sort By</label>
@@ -231,39 +230,35 @@ function getActivityCover($coverImage) {
     </section>
 
 
-    <!-- Activity Filters -->
+   <!-- activity filters -->
     <section class="activity-content">
 
         <div class="activity-tabs">
 
             <a
                 href="?filter=current-reading&sort=<?= urlencode($sort); ?>"
-                class="activity-tab <?= $filter === 'current-reading' ? 'active' : ''; ?>"
-            >
+                class="activity-tab <?= $filter === 'current-reading' ? 'active' : ''; ?>">
                 Current Reading
                 <span><?= (int) $activityCount['total_current']; ?></span>
             </a>
 
             <a
                 href="?filter=read&sort=<?= urlencode($sort); ?>"
-                class="activity-tab <?= $filter === 'read' ? 'active' : ''; ?>"
-            >
+                class="activity-tab <?= $filter === 'read' ? 'active' : ''; ?>">
                 Read
                 <span><?= (int) $activityCount['total_read']; ?></span>
             </a>
 
             <a
                 href="?filter=want-to-read&sort=<?= urlencode($sort); ?>"
-                class="activity-tab <?= $filter === 'want-to-read' ? 'active' : ''; ?>"
-            >
+                class="activity-tab <?= $filter === 'want-to-read' ? 'active' : ''; ?>">
                 Want to Read
                 <span><?= (int) $activityCount['total_want']; ?></span>
             </a>
 
             <a
                 href="?filter=favorite&sort=<?= urlencode($sort); ?>"
-                class="activity-tab <?= $filter === 'favorite' ? 'active' : ''; ?>"
-            >
+                class="activity-tab <?= $filter === 'favorite' ? 'active' : ''; ?>">
                 Favorite
                 <span><?= (int) $activityCount['total_favorite']; ?></span>
             </a>
@@ -271,7 +266,7 @@ function getActivityCover($coverImage) {
         </div>
 
 
-        <!-- Activity Book List -->
+        <!-- activity list buku -->
         <?php if (count($books) > 0): ?>
 
             <div class="activity-list">
@@ -299,7 +294,7 @@ function getActivityCover($coverImage) {
                         class="activity-book-card"
                     >
 
-                        <!-- Book Cover -->
+                        <!-- book cover -->
                         <div class="activity-book-cover">
 
                             <?php if ($cover): ?>
@@ -320,7 +315,7 @@ function getActivityCover($coverImage) {
                         </div>
 
 
-                        <!-- Book Information -->
+                        <!-- informasi buku -->
                         <div class="activity-book-info">
 
                             <div class="activity-book-heading">
@@ -333,8 +328,7 @@ function getActivityCover($coverImage) {
                                     <span class="activity-favorite-icon">
                                         <img
                                             src="/book-tracker/assets/icons/heart-full.svg"
-                                            alt="Favorite"
-                                        >
+                                            alt="Favorite">
                                     </span>
                                 <?php endif; ?>
 
@@ -355,7 +349,7 @@ function getActivityCover($coverImage) {
                             </span>
 
 
-                            <!-- Reading Progress -->
+                            <!-- proses baca -->
                             <?php if (
                                 $book['reading_status'] === 'Current Reading'
                                 && $totalPages > 0
@@ -384,7 +378,7 @@ function getActivityCover($coverImage) {
                             <?php endif; ?>
 
 
-                            <!-- Rating -->
+                            <!-- rating -->
                             <?php if ($book['rating'] !== null): ?>
 
                                 <div class="activity-book-rating">
@@ -406,8 +400,7 @@ function getActivityCover($coverImage) {
                                             alt=""
                                             width="17"
                                             height="17"
-                                            style="width: 17px !important; height: 17px !important; max-width: 17px !important; max-height: 17px !important; min-width: 17px !important; min-height: 17px !important; display: block !important; flex: 0 0 17px !important; object-fit: contain;"
-                                        >
+                                            style="width: 17px !important; height: 17px !important; max-width: 17px !important; max-height: 17px !important; min-width: 17px !important; min-height: 17px !important; display: block !important; flex: 0 0 17px !important; object-fit: contain;">
 
                                     <?php endfor; ?>
 

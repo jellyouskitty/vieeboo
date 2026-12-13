@@ -1,4 +1,3 @@
-
 document.querySelectorAll('[data-toggle]').forEach(function (button) {
 
     button.addEventListener('click', function () {

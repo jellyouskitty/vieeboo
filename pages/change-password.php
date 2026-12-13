@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -166,8 +165,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     name="username"
                     value="<?= htmlspecialchars($_POST['username'] ?? $user['username']); ?>"
                     autocomplete="username"
-                    required
-                >
+                    required>
 
             </div>
 
@@ -182,8 +180,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         id="old_password"
                         name="old_password"
                         autocomplete="current-password"
-                        required
-                    >
+                        required>
 
                     <button type="button" data-toggle="old_password">
                         Show
@@ -226,8 +223,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         id="confirm_password"
                         name="confirm_password"
                         autocomplete="new-password"
-                        required
-                    >
+                        required>
 
                     <button type="button" data-toggle="confirm_password">
                         Show
@@ -241,8 +237,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
                 <a
                     href="/book-tracker/pages/setting.php"
-                    class="security-cancel-button"
-                >
+                    class="security-cancel-button">
                     Cancel
                 </a>
 

@@ -1,8 +1,5 @@
 <?php
-// ==========================================
-// SESSION AND DATABASE
-// ==========================================
-
+// session dan databse
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -25,10 +22,7 @@ $userName = $_SESSION['name']
     ?? 'Reader';
 
 
-// ==========================================
-// SAVE OR UPDATE HOME FAVORITE
-// ==========================================
-
+// save atau update home favorite
 if (
     $_SERVER['REQUEST_METHOD'] === 'POST'
     && isset($_POST['favorite_slot'], $_POST['favorite_book'])
@@ -93,9 +87,7 @@ if (
 }
 
 
-// ==========================================
-// INITIALIZE FAVORITE SLOTS
-// ==========================================
+// favorite slots
 
 $favoriteSlots = [];
 
@@ -104,9 +96,7 @@ for ($i = 1; $i <= 5; $i++) {
 }
 
 
-// ==========================================
-// GET SAVED HOME FAVORITES
-// ==========================================
+// save home favorite
 
 $sqlFavorites = "
     SELECT
@@ -144,9 +134,7 @@ while ($row = mysqli_fetch_assoc($resultFavorites)) {
 mysqli_stmt_close($stmtFavorites);
 
 
-// ==========================================
-// GET AVAILABLE FAVORITE BOOKS
-// ==========================================
+// mengambil fvaorite book yang tersedia
 
 $availableFavorites = [];
 
@@ -177,9 +165,7 @@ while ($availableRow = mysqli_fetch_assoc($availableResult)) {
 mysqli_stmt_close($availableStmt);
 
 
-// ==========================================
-// GET RECENT ACTIVITY
-// ==========================================
+// mengambil recent activity for home
 
 $sqlActivity = "
     SELECT
@@ -227,9 +213,7 @@ while ($row = mysqli_fetch_assoc($resultActivities)) {
 mysqli_stmt_close($stmtActivity);
 
 
-// ==========================================
-// HELPER FUNCTIONS
-// ==========================================
+// helper function
 
 function getBookCover($coverImage)
 {
@@ -250,9 +234,7 @@ function escapeHome($value)
 }
 
 
-// ==========================================
-// LOAD LAYOUT
-// ==========================================
+// load layout
 
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
@@ -260,7 +242,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
 <div class="home-page">
 
-    <!-- HOME HEADER -->
+    <!-- home header -->
     <section class="home-header">
 
         <div>
@@ -280,7 +262,7 @@ require_once __DIR__ . '/../includes/navbar.php';
     </section>
 
 
-    <!-- FAVORITES -->
+    <!-- favorite -->
     <section class="home-section">
 
         <div class="home-section-header">
@@ -302,8 +284,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         class="favorite-card favorite-filled favorite-slot-button"
                         data-favorite-slot="<?= (int) $slotNumber; ?>"
                         data-favorite-book="<?= (int) $book['id_userbook']; ?>"
-                        aria-label="Change favorite book in slot <?= (int) $slotNumber; ?>"
-                    >
+                        aria-label="Change favorite book in slot <?= (int) $slotNumber; ?>">
 
                         <span class="favorite-cover">
 
@@ -311,8 +292,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
                                 <img
                                     src="<?= escapeHome($cover); ?>"
-                                    alt="<?= escapeHome($book['title']); ?>"
-                                >
+                                    alt="<?= escapeHome($book['title']); ?>">
 
                             <?php else: ?>
 
@@ -340,8 +320,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         type="button"
                         class="favorite-card favorite-empty favorite-slot-button"
                         data-favorite-slot="<?= (int) $slotNumber; ?>"
-                        aria-label="Add a favorite book to slot <?= (int) $slotNumber; ?>"
-                    >
+                        aria-label="Add a favorite book to slot <?= (int) $slotNumber; ?>">
 
                         <span class="favorite-cover">
                             <span class="favorite-plus">+</span>
@@ -366,26 +345,23 @@ require_once __DIR__ . '/../includes/navbar.php';
     </section>
 
 
-    <!-- ADD / CHANGE FAVORITE MODAL -->
+    <!-- add atau change modal favaorite -->
     <div
         class="favorite-modal"
         id="favoriteModal"
-        aria-hidden="true"
-    >
+        aria-hidden="true">
 
         <div
             class="favorite-modal-content"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="favoriteModalTitle"
-        >
+            aria-labelledby="favoriteModalTitle">
 
             <button
                 type="button"
                 class="favorite-modal-close"
                 id="closeFavoriteModal"
-                aria-label="Close"
-            >
+                aria-label="Close">
                 &times;
             </button>
 
@@ -409,8 +385,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <input
                         type="hidden"
                         name="favorite_slot"
-                        id="favoriteSlotInput"
-                    >
+                        id="favoriteSlotInput">
 
                     <div class="favorite-modal-form-group">
 
@@ -421,8 +396,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <select
                             name="favorite_book"
                             id="favoriteBookSelect"
-                            required
-                        >
+                            required>
 
                             <option value="" selected disabled>
                                 Select a favorite book
@@ -431,8 +405,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                             <?php foreach ($availableFavorites as $favoriteOption): ?>
 
                                 <option
-                                    value="<?= (int) $favoriteOption['id_userbook']; ?>"
-                                >
+                                    value="<?= (int) $favoriteOption['id_userbook']; ?>">
                                     <?= escapeHome($favoriteOption['title']); ?>
                                 </option>
 
@@ -445,8 +418,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <button
                         type="submit"
                         class="favorite-modal-save"
-                        id="favoriteModalSave"
-                    >
+                        id="favoriteModalSave">
                         Add to Home
                     </button>
 
@@ -470,7 +442,7 @@ require_once __DIR__ . '/../includes/navbar.php';
     </div>
 
 
-    <!-- RECENT ACTIVITY -->
+    <!-- recent acitivity -->
     <section class="home-section">
 
         <div class="home-section-header">
@@ -481,8 +453,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
             <a
                 href="/book-tracker/pages/activity.php"
-                class="see-all-link"
-            >
+                class="see-all-link">
                 See all
             </a>
 
@@ -521,8 +492,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         data-activity-rating="<?= escapeHome($rating); ?>"
                         data-activity-notes="<?= escapeHome($activity['notes'] ?? ''); ?>"
                         data-activity-status="<?= escapeHome($activity['reading_status']); ?>"
-                        data-activity-edit="edit-book.php?id=<?= (int) $activity['id_userbook']; ?>"
-                    >
+                        data-activity-edit="edit-book.php?id=<?= (int) $activity['id_userbook']; ?>">
 
                         <div class="activity-cover">
 
@@ -530,8 +500,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
                                 <img
                                     src="<?= escapeHome($cover); ?>"
-                                    alt="<?= escapeHome($activity['title']); ?>"
-                                >
+                                    alt="<?= escapeHome($activity['title']); ?>">
 
                             <?php else: ?>
 
@@ -591,26 +560,23 @@ require_once __DIR__ . '/../includes/navbar.php';
 </div>
 
 
-<!-- RECENT ACTIVITY DETAIL MODAL -->
+<!-- recent activity detail-book modal -->
 <div
     class="activity-modal"
     id="activityModal"
-    aria-hidden="true"
->
+    aria-hidden="true">
 
     <div
         class="activity-modal-content"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="activityModalTitle"
-    >
+        aria-labelledby="activityModalTitle">
 
         <button
             type="button"
             class="activity-modal-close"
             id="closeActivityModal"
-            aria-label="Close"
-        >
+            aria-label="Close">
             &times;
         </button>
 
@@ -621,13 +587,11 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <img
                     src=""
                     alt=""
-                    id="activityModalImage"
-                >
+                    id="activityModalImage">
 
                 <div
                     class="activity-modal-cover-placeholder"
-                    id="activityModalPlaceholder"
-                >
+                    id="activityModalPlaceholder">
                     Book Cover
                 </div>
             </div>
@@ -637,8 +601,8 @@ require_once __DIR__ . '/../includes/navbar.php';
 
                 <span
                     class="activity-modal-status"
-                    id="activityModalStatus"
-                ></span>
+                    id="activityModalStatus">
+                </span>
 
                 <h3 id="activityModalTitle"></h3>
 
@@ -670,8 +634,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             <button
                 type="button"
                 class="activity-modal-edit"
-                id="activityModalEdit"
-            >
+                id="activityModalEdit">
                 Edit Book
             </button>
 

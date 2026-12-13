@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -22,7 +21,7 @@ $escape = static function ($value): string {
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
 };
 
-// Ambil buku milik user
+// ambil buku milik user
 $sql = "SELECT
             ub.id_userbook,
             ub.id_book,
@@ -61,7 +60,7 @@ if (!$book) {
     exit('Book not found.');
 }
 
-// Ambil semua genre
+// ambil semua genre
 $genres = [];
 
 $resultGenres = mysqli_query(
@@ -73,7 +72,7 @@ while ($genre = mysqli_fetch_assoc($resultGenres)) {
     $genres[] = $genre;
 }
 
-// Ambil genre buku
+// ambil genre buku
 $selectedGenres = [];
 
 $genreStmt = mysqli_prepare(
@@ -164,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Validasi
+    // validasi
     if ($form['title'] === '') {
         $errors[] = 'Book title is required.';
     }
@@ -247,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Upload cover baru
+    // upload cover baru
     if (
         isset($_FILES['cover_image']) &&
         $_FILES['cover_image']['error'] !== UPLOAD_ERR_NO_FILE
@@ -295,7 +294,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_begin_transaction($conn);
 
         try {
-            // Ambil ulang buku dan pastikan masih milik user
+            // ambil ulang buku dan pastikan masih milik user
             $checkStmt = mysqli_prepare(
                 $conn,
                 "SELECT ub.id_book, b.cover_image
@@ -357,7 +356,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_execute($updateBook);
             mysqli_stmt_close($updateBook);
 
-            // Update informasi membaca milik user
+            // UPDATE informasi membaca milik user
             $updateUserBook = mysqli_prepare(
                 $conn,
                 "UPDATE user_book SET
@@ -388,7 +387,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_execute($updateUserBook);
             mysqli_stmt_close($updateUserBook);
 
-            // Validasi dan kumpulkan genre terpilih
+            // validasi dan kumpulkan genre terpilih
             $genreIds = [];
 
             foreach ($selectedGenres as $genreId) {
@@ -412,7 +411,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Tambahkan genre baru
+            // tambahkan genre baru
             foreach ($newGenres as $genreName) {
                 $findGenre = mysqli_prepare(
                     $conn,
@@ -452,7 +451,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $genreIds = array_unique($genreIds);
 
-            // Hapus relasi genre lama
+            // hapus relasi genre lama
             $deleteGenres = mysqli_prepare(
                 $conn,
                 "DELETE FROM user_book_genre WHERE id_userbook = ?"
@@ -462,7 +461,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_execute($deleteGenres);
             mysqli_stmt_close($deleteGenres);
 
-            // Simpan relasi genre baru
+            // simpan relasi genre baru
             foreach ($genreIds as $genreId) {
                 $insertRelation = mysqli_prepare(
                     $conn,
@@ -524,8 +523,7 @@ $coverUrl = !empty($coverToShow)
         <input
             type="hidden"
             name="edit_token"
-            value="<?= $escape($_SESSION['edit_book_token']); ?>"
-        >
+            value="<?= $escape($_SESSION['edit_book_token']); ?>">
 
         <div class="edit-book-topbar">
 
@@ -536,14 +534,12 @@ $coverUrl = !empty($coverToShow)
                 <img
                     src="/book-tracker/assets/icons/chevron-left.svg"
                     class="desktop-back-icon"
-                    alt=""
-                >
+                    alt="">
 
                 <img
                     src="/book-tracker/assets/icons/arrow-left.svg"
                     class="mobile-back-icon"
-                    alt=""
-                >
+                    alt="">
             </a>
 
             <div>
@@ -574,8 +570,7 @@ $coverUrl = !empty($coverToShow)
                     <span
                         class="edit-cover-placeholder"
                         id="editCoverPlaceholder"
-                        style="<?= $coverUrl ? 'display:none;' : ''; ?>"
-                    >
+                        style="<?= $coverUrl ? 'display:none;' : ''; ?>">
                         <span>+</span>
                         <small>Change Cover</small>
                     </span>
@@ -585,8 +580,7 @@ $coverUrl = !empty($coverToShow)
                         alt="Book cover preview"
                         id="editCoverPreview"
                         class="edit-cover-preview"
-                        style="<?= $coverUrl ? 'display:block;' : 'display:none;'; ?>"
-                    >
+                        style="<?= $coverUrl ? 'display:block;' : 'display:none;'; ?>">
 
                 </label>
 
@@ -595,8 +589,7 @@ $coverUrl = !empty($coverToShow)
                     name="cover_image"
                     id="cover_image"
                     class="edit-cover-input"
-                    accept=".jpg,.jpeg,.png,.webp"
-                >
+                    accept=".jpg,.jpeg,.png,.webp">
             </div>
 
             <small class="edit-cover-help">

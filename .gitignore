@@ -1,4 +1,5 @@
 config/database.php
+config/database.hosting.php
 
 uploads/covers/*
 uploads/profiles/*

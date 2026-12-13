@@ -1,4 +1,3 @@
-
 <?php
 $pageTitle = 'My Library';
 $activePage = 'library';
@@ -10,14 +9,14 @@ require_once __DIR__ . '/../includes/navbar.php';
 
 $idUser = (int) $_SESSION['id_user'];
 
-// Filter buku
+// filter buku
 $filter = $_GET['filter'] ?? 'all';
 
 if (!in_array($filter, ['all', 'favorites'], true)) {
     $filter = 'all';
 }
 
-// Sorting buku
+// sorting buku
 $sort = $_GET['sort'] ?? 'recently_added';
 
 $sortOptions = [
@@ -35,7 +34,7 @@ if (!array_key_exists($sort, $sortOptions)) {
 $orderBy = $sortOptions[$sort];
 
 
-// Hitung semua buku
+// hitung semua buku
 $sqlCount = "
     SELECT
         COUNT(*) AS total_books,
@@ -57,7 +56,7 @@ $totalBooks = (int) $bookCount['total_books'];
 $totalFavorites = (int) $bookCount['total_favorites'];
 
 
-// Ambil daftar buku
+// ambil daftar buku
 $sqlBooks = "
     SELECT
         ub.id_userbook,
@@ -96,7 +95,7 @@ while ($row = mysqli_fetch_assoc($resultBooks)) {
 mysqli_stmt_close($stmtBooks);
 
 
-// Fungsi cover buku
+// fungsi cover buku
 function getLibraryCover($coverImage) {
     if (!empty($coverImage)) {
         return '/book-tracker/' . ltrim($coverImage, '/');
@@ -108,7 +107,7 @@ function getLibraryCover($coverImage) {
 
 <div class="library-page">
 
-    <!-- Library Header -->
+    <!-- library header -->
     <section class="library-header">
 
         <div>
@@ -120,7 +119,7 @@ function getLibraryCover($coverImage) {
             </p>
         </div>
 
-        <!-- Sort By -->
+        <!-- sort by -->
         <div class="library-sort">
             <label for="sortBooks">Sort By</label>
 
@@ -150,23 +149,21 @@ function getLibraryCover($coverImage) {
     </section>
 
 
-    <!-- Library Filter -->
+    <!-- library filter -->
     <section class="library-content">
 
         <div class="library-tabs">
 
             <a
                 href="?filter=all&sort=<?= urlencode($sort); ?>"
-                class="library-tab <?= $filter === 'all' ? 'active' : ''; ?>"
-            >
+                class="library-tab <?= $filter === 'all' ? 'active' : ''; ?>">
                 All
                 <span><?= $totalBooks; ?></span>
             </a>
 
             <a
                 href="?filter=favorites&sort=<?= urlencode($sort); ?>"
-                class="library-tab <?= $filter === 'favorites' ? 'active' : ''; ?>"
-            >
+                class="library-tab <?= $filter === 'favorites' ? 'active' : ''; ?>">
                 Favorites
                 <span><?= $totalFavorites; ?></span>
             </a>
@@ -174,7 +171,7 @@ function getLibraryCover($coverImage) {
         </div>
 
 
-        <!-- Book Grid -->
+        <!-- bok gid -->
         <?php if (count($books) > 0): ?>
 
             <div class="library-grid">
@@ -185,8 +182,7 @@ function getLibraryCover($coverImage) {
 
                     <a
                         href="book-detail.php?id=<?= (int) $book['id_userbook']; ?>"
-                        class="library-book-card"
-                    >
+                        class="library-book-card">
 
                         <div class="library-book-cover">
 
@@ -194,8 +190,7 @@ function getLibraryCover($coverImage) {
 
                                 <img
                                     src="<?= htmlspecialchars($cover); ?>"
-                                    alt="<?= htmlspecialchars($book['title']); ?>"
-                                >
+                                    alt="<?= htmlspecialchars($book['title']); ?>">
 
                             <?php else: ?>
 

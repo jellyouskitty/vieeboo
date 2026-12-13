@@ -1,4 +1,3 @@
-
 const sortActivity = document.getElementById('sortActivity');
 
 if (sortActivity) {

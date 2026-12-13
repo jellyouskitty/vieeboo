@@ -1,4 +1,3 @@
-
 <?php
 $activePage = $activePage ?? 'home';
 
@@ -71,7 +70,7 @@ $navigation = [
 ];
 ?>
 
-<!-- SIDEBAR DESKTOP -->
+<!-- sidebar -->
 <aside class="sidebar" id="sidebar">
 
     <div class="sidebar-header">
@@ -184,56 +183,56 @@ $navigation = [
 </aside>
 
 
-<!-- MOBILE BOTTOM NAVIGATION -->
-<nav class="mobile-nav">
+<!-- mobile nav -->
+    <nav class="mobile-nav">
 
-    <?php foreach ($navigation as $item): ?>
+        <?php foreach ($navigation as $item): ?>
 
-        <?php
-        $isProfile = $item['page'] === 'profile';
+            <?php
+            $isProfile = $item['page'] === 'profile';
 
-        $mobilePage = $isProfile ? 'setting' : $item['page'];
+            $mobilePage = $isProfile ? 'setting' : $item['page'];
 
-        $isActive = ($activePage === $mobilePage);
+            $isActive = ($activePage === $mobilePage);
 
-        $iconNumber = $isActive ? '2' : '1';
+            $iconNumber = $isActive ? '2' : '1';
 
-        $mobileUrl = $item['url'];
-        ?>
+            $mobileUrl = $item['url'];
+            ?>
 
-        <a
-            href="<?= htmlspecialchars($mobileUrl); ?>"
-            class="mobile-nav-link <?= $isActive ? 'active' : ''; ?>"
-            title="<?= htmlspecialchars($item['name']); ?>"
-        >
+            <a
+                href="<?= htmlspecialchars($mobileUrl); ?>"
+                class="mobile-nav-link <?= $isActive ? 'active' : ''; ?>"
+                title="<?= htmlspecialchars($item['name']); ?>"
+            >
 
-            <?php if ($isProfile && $profilePictureUrl): ?>
+                <?php if ($isProfile && $profilePictureUrl): ?>
 
-                <img
-                    src="<?= htmlspecialchars($profilePictureUrl); ?>"
-                    class="mobile-profile-avatar"
-                    alt="Profile"
-                >
+                    <img
+                        src="<?= htmlspecialchars($profilePictureUrl); ?>"
+                        class="mobile-profile-avatar"
+                        alt="Profile"
+                    >
 
-            <?php else: ?>
+                <?php else: ?>
 
-                <img
-                    src="/book-tracker/assets/icons/<?= $item['icon'] . $iconNumber; ?>.svg"
-                    class="nav-icon nav-icon-<?= $item['icon']; ?> mobile-nav-icon"
-                    alt="<?= htmlspecialchars($item['name']); ?>"
-                >
+                    <img
+                        src="/book-tracker/assets/icons/<?= $item['icon'] . $iconNumber; ?>.svg"
+                        class="nav-icon nav-icon-<?= $item['icon']; ?> mobile-nav-icon"
+                        alt="<?= htmlspecialchars($item['name']); ?>"
+                    >
 
-            <?php endif; ?>
+                <?php endif; ?>
 
-            <span class="mobile-nav-label">
-                <?= htmlspecialchars($item['name']); ?>
-            </span>
+                <span class="mobile-nav-label">
+                    <?= htmlspecialchars($item['name']); ?>
+                </span>
 
-        </a>
+            </a>
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
-</nav>
+    </nav>
 
-<!-- MAIN -->
+<!-- main page -->
 <main class="main-content">

@@ -1,4 +1,3 @@
-
 .book-detail-page {
     width: 100%;
     max-width: 1200px;
@@ -313,9 +312,7 @@
 }
 
 
-/* ==========================================
-   CUSTOM DELETE CONFIRMATION MODAL
-========================================== */
+/* custom delete information modal */
 
 .delete-confirm-modal {
     display: none;

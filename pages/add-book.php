@@ -16,7 +16,7 @@ require_once __DIR__ . '/../config/database.php';
 
 $idUser = (int) $_SESSION['id_user'];
 
-// Ambil daftar genre
+// ambil daftar genre
 $genres = [];
 
 $sqlGenres = "SELECT id_genre, genre_name FROM genre ORDER BY genre_name ASC";
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Validasi
+    // validasi
     if ($title === '') {
         $errors[] = 'Book title is required.';
     }
@@ -108,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Finish date cannot be earlier than start date.';
     }
 
-    // Validasi genre
+    // validasi genre
     foreach ($selectedGenres as $genreId) {
         if (!ctype_digit((string) $genreId)) {
             $errors[] = 'Invalid genre selected.';
@@ -116,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Cover upload
+    // cover upload
     $coverPath = null;
 
     if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -164,7 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
 
-            // Cari buku berdasarkan ISBN jika ISBN diisi
+            // cari buku berdasarkan ISBN jika ISBN diisi
             $idBook = null;
 
             if ($isbn !== '') {
@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
             }
 
-            // Jika belum ada, buat data buku baru
+            // jika belum ada, buat data buku baru
             if ($idBook === null) {
 
                 $stmt = mysqli_prepare(
@@ -215,7 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
             }
 
-            // Cek apakah buku sudah ada di koleksi pengguna
+            // cek apakah buku sudah ada di koleksi pengguna
             $stmt = mysqli_prepare(
                 $conn,
                 "SELECT id_userbook FROM user_book WHERE id_user = ? AND id_book = ?"
@@ -233,7 +233,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception('This book is already in your library.');
             }
 
-            // Tambahkan ke koleksi pengguna
+            // tambahkan ke koleksi pengguna
             $stmt = mysqli_prepare(
                 $conn,
                 "INSERT INTO user_book
@@ -261,7 +261,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             mysqli_stmt_close($stmt);
 
-            // Simpan genre yang dipilih
+            // simpan genre yang dipilih
             $genreIds = [];
 
             foreach ($selectedGenres as $genreId) {
@@ -286,10 +286,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Simpan genre baru yang diketik
+            // simpan genre baru yang diketik
             foreach ($newGenres as $genreName) {
 
-                // Cek apakah genre sudah tersedia
+                // cek apakah genre sudah tersedia
                 $stmt = mysqli_prepare(
                     $conn,
                     "SELECT id_genre FROM genre
@@ -311,7 +311,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 } else {
 
-                    // Buat genre baru dengan ID pengguna sebagai pembuat
+                    // buat genre baru dengan ID pengguna sebagai pembuat
                     $stmt = mysqli_prepare(
                         $conn,
                         "INSERT INTO genre (id_user, genre_name)
@@ -327,10 +327,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Hilangkan genre duplikat
+            // hilangkan genre duplikat
             $genreIds = array_unique($genreIds);
 
-            // Hubungkan genre dengan buku
+            // hubungkan genre dengan buku
             foreach ($genreIds as $genreId) {
 
                 $stmt = mysqli_prepare(
@@ -371,21 +371,19 @@ require_once __DIR__ . '/../includes/navbar.php';
 
     <form method="POST" enctype="multipart/form-data" class="add-book-form">
 
-        <!-- Top Navigation -->
+        <!-- top nav -->
         <div class="add-book-topbar">
 
             <a href="#" class="back-button" data-back-button aria-label="Go back">
                 <img
                     src="/book-tracker/assets/icons/chevron-left.svg"
                     class="desktop-back-icon"
-                    alt=""
-                >
+                    alt="">
 
                 <img
                     src="/book-tracker/assets/icons/arrow-left.svg"
                     class="mobile-back-icon"
-                    alt=""
-                >
+                    alt="">
             </a>
 
             <div class="add-book-heading">
@@ -393,16 +391,14 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p>Add a new book to your personal library.</p>
             </div>
 
-            <!-- Mobile Save -->
+            <!-- mobile Save -->
             <button
                 type="submit"
                 class="mobile-save-button"
-                aria-label="Save Book"
-            >
+                aria-label="Save Book">
                 <img
                     src="/book-tracker/assets/icons/check.svg"
-                    alt=""
-                >
+                    alt="">
             </button>
 
         </div>
@@ -415,7 +411,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             </div>
         <?php endif; ?>
 
-        <!-- Book Cover -->
+        <!-- book cover -->
         <section class="form-section cover-section">
 
             <h2>Book Cover</h2>
@@ -474,7 +470,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
         </section>
 
-        <!-- Book Information -->
+        <!-- book information -->
         <section class="form-section">
             <h2>Book Information</h2>
 
@@ -532,7 +528,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         </section>
 
 
-        <!-- Reading Information -->
+        <!-- reading information -->
         <section class="form-section">
             <h2>Reading Information</h2>
 
@@ -600,7 +596,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         </section>
 
 
-        <!-- Genre -->
+        <!-- genre -->
         <section class="form-section">
             <h2>Genres</h2>
             <p class="form-section-description">Select one or more genres.</p>

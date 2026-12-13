@@ -1,5 +1,4 @@
-
-/* GLOBAL */
+/* global */
 
 * {
     margin: 0;
@@ -64,7 +63,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* ACTIVITY HEADER */
+/* activity header */
 
 .activity-page {
     width: 100%;
@@ -110,7 +109,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* ACTIVITY TABS */
+/* activity tabs */
 
 .activity-tabs {
     display: flex;
@@ -143,7 +142,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* ACTIVITY BOOK GRID */
+/* activity book grid */
 
 .activity-list {
     display: grid;
@@ -171,7 +170,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* BOOK COVER */
+/* book cover */
 
 .activity-book-cover {
     flex: 0 0 100px;
@@ -201,7 +200,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* BOOK INFORMATION */
+/* book information */
 
 .activity-book-info {
     flex: 1;
@@ -251,7 +250,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* READING PROGRESS */
+/* reading progres */
 
 .activity-progress {
     margin-top: 13px;
@@ -287,7 +286,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* RATING */
+/* rating */
 
 .activity-book-rating {
     display: flex;
@@ -317,7 +316,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* EMPTY STATE */
+/* empty state */
 
 .activity-empty-state {
     padding: 45px 20px;
@@ -338,7 +337,7 @@ body.sidebar-is-collapsed .main-content {
 }
 
 
-/* MOBILE */
+/* mobile */
 
 @media (max-width: 768px) {
 

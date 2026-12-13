@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    // ==========================================
-    // BOOK COVER FALLBACK
-    // ==========================================
+    // book cover fallback
 
     const bookCovers = document.querySelectorAll(
         '.favorite-cover img, .activity-cover img'
@@ -26,9 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    // ==========================================
-    // FAVORITE MODAL
-    // ==========================================
+    // favorite modal
 
     const favoriteModal = document.getElementById('favoriteModal');
     const favoriteSlotInput = document.getElementById('favoriteSlotInput');
@@ -133,9 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // ==========================================
-    // RECENT ACTIVITY MODAL
-    // ==========================================
+    // recent activity modal
 
     const activityModal = document.getElementById('activityModal');
 
@@ -279,9 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // ==========================================
-    // CLOSE MODALS WITH ESCAPE
-    // ==========================================
+    // close with escape
 
     document.addEventListener('keydown', function (event) {
 

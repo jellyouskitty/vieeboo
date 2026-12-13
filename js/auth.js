@@ -1,4 +1,4 @@
-// Show / Hide Password
+// Show atau Hide Password
 document.addEventListener('click', function (event) {
     const button = event.target.closest('.password-toggle');
 

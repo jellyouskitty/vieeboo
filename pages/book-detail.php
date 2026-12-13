@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -21,9 +20,7 @@ if (empty($_SESSION['delete_book_token'])) {
 }
 
 
-// ==========================================
-// DELETE BOOK
-// ==========================================
+// delete book
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
 
@@ -40,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
 
     try {
 
-        // Make sure this book belongs to the logged-in user.
-        // Lock the related book record while processing deletion.
+        // make sure this book belongs to the logged-in user
+        // lock the related book record while processing deletion
         $checkSql = "
             SELECT ub.id_book
             FROM user_book ub
@@ -74,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
         $idBook = (int) $bookRecord['id_book'];
 
 
-        // Remove this user's Home Favorite slot.
+        // remove this user home favorite slot
         $deleteHomeFavorite = mysqli_prepare(
             $conn,
             "DELETE FROM home_favorite
@@ -93,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
         mysqli_stmt_close($deleteHomeFavorite);
 
 
-        // Remove genre relations.
+        // remove genre relations
         $deleteGenre = mysqli_prepare(
             $conn,
             "DELETE FROM user_book_genre
@@ -110,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
         mysqli_stmt_close($deleteGenre);
 
 
-        // Remove the user's book collection record.
+        // remove the user book collection record.
         $deleteUserBook = mysqli_prepare(
             $conn,
             "DELETE FROM user_book
@@ -136,7 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
         }
 
 
-        // Check whether the book is still used by another user.
+        // check whether the book is still used by another user.
         $countStmt = mysqli_prepare(
             $conn,
             "SELECT COUNT(*) AS total
@@ -158,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
         mysqli_stmt_close($countStmt);
 
 
-        // If nobody uses this book anymore, delete the master record.
+        // menghapus buku jika mater record ga da yang pakai
         if ((int) $usage['total'] === 0) {
 
             $deleteMasterBook = mysqli_prepare(
@@ -196,9 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_book'])) {
 }
 
 
-// ==========================================
-// GET BOOK DETAILS
-// ==========================================
+// mengambil book detail
 
 $sql = "
     SELECT
@@ -291,9 +286,7 @@ if (!$book) {
 }
 
 
-// ==========================================
-// UPDATE LAST VIEWED
-// ==========================================
+// update last view
 
 $updateStmt = mysqli_prepare(
     $conn,
@@ -314,9 +307,7 @@ mysqli_stmt_execute($updateStmt);
 mysqli_stmt_close($updateStmt);
 
 
-// ==========================================
-// PAGE SETTINGS
-// ==========================================
+// pages settings
 
 $pageTitle = 'Book Review';
 $activePage = 'library';
@@ -326,9 +317,7 @@ require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
 
 
-// ==========================================
-// HELPER
-// ==========================================
+// helper
 
 function escapeDetail($value)
 {
@@ -450,18 +439,16 @@ $rating = $book['rating'] !== null
 
                     <a
                         href="edit-book.php?id=<?= (int) $book['id_userbook']; ?>"
-                        class="detail-edit-button"
-                    >
+                        class="detail-edit-button">
                         Edit
                     </a>
 
 
-                    <!-- OPEN CUSTOM DELETE MODAL -->
+                    <!-- open delete modal -->
                     <button
                         type="button"
                         class="detail-delete-button"
-                        id="openDeleteModal"
-                    >
+                        id="openDeleteModal">
                         Delete
                     </button>
 
@@ -510,8 +497,7 @@ $rating = $book['rating'] !== null
 
                         <img
                             src="/book-tracker/assets/icons/<?= $starIcon; ?>"
-                            alt=""
-                        >
+                            alt="">
 
                     <?php endfor; ?>
 
@@ -557,9 +543,7 @@ $rating = $book['rating'] !== null
 </div>
 
 
-<!-- ======================================
-     CUSTOM DELETE CONFIRMATION MODAL
-====================================== -->
+<!-- delete confirm modal -->
 
 <div
     class="delete-confirm-modal"
@@ -571,8 +555,7 @@ $rating = $book['rating'] !== null
         class="delete-confirm-content"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="deleteModalTitle"
-    >
+        aria-labelledby="deleteModalTitle">
 
         <div class="delete-modal-icon">
             !
@@ -600,8 +583,7 @@ $rating = $book['rating'] !== null
             <button
                 type="button"
                 class="delete-modal-cancel"
-                id="cancelDelete"
-            >
+                id="cancelDelete">
                 Cancel
             </button>
 
@@ -611,15 +593,13 @@ $rating = $book['rating'] !== null
                 <input
                     type="hidden"
                     name="delete_token"
-                    value="<?= escapeDetail($_SESSION['delete_book_token']); ?>"
-                >
+                    value="<?= escapeDetail($_SESSION['delete_book_token']); ?>">
 
                 <button
                     type="submit"
                     name="delete_book"
                     value="1"
-                    class="delete-modal-confirm"
-                >
+                    class="delete-modal-confirm">
                     Delete
                 </button>
 
@@ -680,6 +660,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
-
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

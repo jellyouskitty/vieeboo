@@ -1,4 +1,3 @@
-
 document.addEventListener('click', function (event) {
 
     const confirmElement = event.target.closest('[data-confirm]');

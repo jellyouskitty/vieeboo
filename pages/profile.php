@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -36,7 +35,7 @@ function deleteProfilePicture($picturePath)
     }
 }
 
-// Get user data
+// gt user data
 $sql = "
     SELECT username, name, profile_picture
     FROM user
@@ -59,7 +58,7 @@ if (!$user) {
     exit();
 }
 
-// Save original picture before processing changes
+// save orginal picture before processing changes
 $oldProfilePicture = $user['profile_picture'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -73,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ($_POST['remove_profile_picture'] ?? '0') === '1'
     );
 
-    // Validate name and username
+    // vlidate name and username
     if ($username === '') {
         $error = 'Username cannot be empty.';
     } elseif (strlen($username) > 50) {
@@ -82,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Name must not exceed 100 characters.';
     }
 
-    // Check username uniqueness
+    // check username uniqueness
     if ($error === '') {
 
         $checkSql = "
@@ -113,14 +112,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_close($checkStmt);
     }
 
-    // Remove picture only when Save Changes is submitted
+    // remove picture only when Save Changes is submitted
     if ($error === '' && $removePicture) {
 
         $profilePicture = null;
 
     }
 
-    // Upload new picture if user did not request removal
+    // upload new picture if user did not request removal
     elseif (
         $error === '' &&
         isset($_FILES['profile_picture']) &&
@@ -189,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Update database
+    // update database
     if ($error === '') {
 
         $updateSql = "
@@ -216,7 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             mysqli_stmt_close($updateStmt);
 
-            // Delete old picture only after database update succeeds
+            // delete old picture only after database update succeeds
             if (
                 !empty($oldProfilePicture) &&
                 $oldProfilePicture !== $profilePicture
@@ -239,13 +238,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Keep form values if validation fails
+    // keep form values if validation fails
     $user['name'] = $name;
     $user['username'] = $username;
     $user['profile_picture'] = $profilePicture;
 }
 
-// Page settings
+// page settings
 $pageTitle = 'Profile';
 $pageBrand = 'Profile';
 $activePage = 'profile';
@@ -280,19 +279,16 @@ require_once __DIR__ . '/../includes/navbar.php';
             href="#"
             class="edit-profile-back"
             data-back-button
-            aria-label="Go back"
-        >
+            aria-label="Go back">
             <img
                 src="/book-tracker/assets/icons/chevron-left.svg"
                 class="desktop-back-icon"
-                alt=""
-            >
+                alt="">
 
             <img
                 src="/book-tracker/assets/icons/arrow-left.svg"
                 class="mobile-back-icon"
-                alt=""
-            >
+                alt="">
         </a>
 
         <h1>Profile</h1>
@@ -311,23 +307,20 @@ require_once __DIR__ . '/../includes/navbar.php';
         action=""
         method="POST"
         enctype="multipart/form-data"
-        class="edit-profile-form"
-    >
+        class="edit-profile-form">
 
         <div class="edit-profile-picture-section">
 
             <div
                 class="edit-profile-picture"
                 id="profilePreview"
-                data-initial="<?= htmlspecialchars($initial); ?>"
-            >
+                data-initial="<?= htmlspecialchars($initial); ?>">
 
                 <?php if ($profilePictureUrl): ?>
 
                     <img
                         src="<?= htmlspecialchars($profilePictureUrl); ?>"
-                        alt="Profile picture"
-                    >
+                        alt="Profile picture">
 
                 <?php else: ?>
 
@@ -341,8 +334,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
             <label
                 for="profile_picture"
-                class="change-picture-button"
-            >
+                class="change-picture-button">
                 Change Photo
             </label>
 
@@ -351,8 +343,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 name="profile_picture"
                 id="profile_picture"
                 accept="image/jpeg,image/png,image/webp"
-                hidden
-            >
+                hidden>
 
             <?php if ($hasSavedPicture): ?>
 
@@ -360,14 +351,12 @@ require_once __DIR__ . '/../includes/navbar.php';
                     type="hidden"
                     name="remove_profile_picture"
                     id="removeProfilePicture"
-                    value="<?= $profilePictureUrl ? '0' : '1'; ?>"
-                >
+                    value="<?= $profilePictureUrl ? '0' : '1'; ?>">
 
                 <button
                     type="button"
                     id="removePhotoButton"
-                    class="remove-picture-button"
-                >
+                    class="remove-picture-button">
                     <?= $profilePictureUrl ? 'Remove Photo' : 'Cancel Remove'; ?>
                 </button>
 
@@ -391,8 +380,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     name="name"
                     value="<?= htmlspecialchars($user['name'] ?? ''); ?>"
                     maxlength="100"
-                    placeholder="Enter your name"
-                >
+                    placeholder="Enter your name">
 
             </div>
 
@@ -407,8 +395,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     value="<?= htmlspecialchars($user['username']); ?>"
                     maxlength="50"
                     required
-                    placeholder="Enter your username"
-                >
+                    placeholder="Enter your username">
 
             </div>
 
@@ -418,15 +405,13 @@ require_once __DIR__ . '/../includes/navbar.php';
 
             <a
                 href="/book-tracker/pages/setting.php"
-                class="cancel-profile-button"
-            >
+                class="cancel-profile-button">
                 Cancel
             </a>
 
             <button
                 type="submit"
-                class="save-profile-button"
-            >
+                class="save-profile-button">
                 Save Changes
             </button>
 
